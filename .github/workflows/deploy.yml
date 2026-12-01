@@ -42,9 +42,11 @@ jobs:
         working-directory: app
         run: npm install
 
-      - name: Build
+      - name: Install dependencies
         working-directory: app
-        run: npm run build
+        run: |
+          npm pkg set 'devDependencies.esbuild=^0.28.0'
+          npm install
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
